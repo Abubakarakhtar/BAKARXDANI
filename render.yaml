@@ -1,0 +1,31 @@
+services:
+  - type: web
+    name: bakar-x-dani-md-bot
+    runtime: node
+    plan: starter
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /health
+    disk:
+      name: bakar-x-dani-sessions
+      mountPath: /var/data
+      sizeGB: 1
+    envVars:
+      - key: NODE_VERSION
+        value: 20
+      - key: BOT_NAME
+        value: BAKAR X DANI MD BOT
+      - key: OWNER_NAME
+        value: BAKAR X DANI
+      - key: DEV
+        value: BAKAR X DANI
+      - key: PREFIX
+        value: "."
+      - key: DATA_DIR
+        value: /var/data
+      - key: AUTH_DIR
+        value: /var/data/sessions
+      - key: FRONTEND_URL
+        value: "*"
+      - key: OWNER_NUMBER
+        sync: false
